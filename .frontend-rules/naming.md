@@ -24,7 +24,7 @@ export const CONSTANT_FOO = // ...
 ### API 등 Response key 매핑 - MAPPER
 
 ```typescript
-export const KINDERGARTEN_MAPPER = {
+export const MEMBER_MAPPER = {
   NAME: 'name',
   AGE: 'age',
   ADDRESS: 'address',
@@ -35,9 +35,9 @@ export const KINDERGARTEN_MAPPER = {
 ### Table Column 매핑 - COLUMNS
 
 ```typescript
-export const KINDERGARTEN_TABLE_DATE_COLUMNS = [
-  KINDERGARTEN_MAPPER.CREATED_AT,
-  KINDERGARTEN_MAPPER.DELETED_AT,
+export const MEMBER_TABLE_DATE_COLUMNS = [
+  MEMBER_MAPPER.CREATED_AT,
+  MEMBER_MAPPER.DELETED_AT,
   // ...
 ];
 ```
@@ -45,9 +45,9 @@ export const KINDERGARTEN_TABLE_DATE_COLUMNS = [
 ### Table Header Label 매핑 - COLUMNS_LABELS
 
 ```typescript
-export const KINDERGARTEN_COLUMNS_LABELS = {
-  [KINDERGARTEN_MAPPER.NAME]: '기관명',
-  [KINDERGARTEN_MAPPER.CREATED_AT]: '등록일',
+export const MEMBER_COLUMNS_LABELS = {
+  [MEMBER_MAPPER.NAME]: '이름',
+  [MEMBER_MAPPER.CREATED_AT]: '등록일',
   // ...
 };
 ```
@@ -55,19 +55,19 @@ export const KINDERGARTEN_COLUMNS_LABELS = {
 ### Style 관련 매핑 - STYLES
 
 ```typescript
-export const KINDERGARTEN_COLUMNS_STYLES = 'bg-gray-03 py-3';
-export const KINDERGARTEN_ROWS_STYLES = 'py-3 group-hover:bg-gray-01';
-export const KINDERGARTEN_CELLS_STYLES = {
-  [KINDERGARTEN_MAPPER.NAME]: 'w-[3rem]',
-  [KINDERGARTEN_MAPPER.CREATED_AT]: 'w-[4.5rem]',
+export const MEMBER_COLUMNS_STYLES = 'bg-gray-200 py-3';
+export const MEMBER_ROWS_STYLES = 'py-3 group-hover:bg-gray-50';
+export const MEMBER_CELLS_STYLES = {
+  [MEMBER_MAPPER.NAME]: 'w-[3rem]',
+  [MEMBER_MAPPER.CREATED_AT]: 'w-[4.5rem]',
   // ...
 };
 
 export const BUTTON_STYLES = {
   [BUTTON_COLORS.PRIMARY]: {
     [BUTTON_VARIANTS.FILLED]: {
-      [BUTTON_STATUS.DEFAULT]: 'bg-primary-06 text-white hover:bg-primary-07',
-      [BUTTON_STATUS.DISABLED]: 'bg-gray-02 text-gray-05',
+      [BUTTON_STATUS.DEFAULT]: 'bg-blue-600 text-white hover:bg-blue-700',
+      [BUTTON_STATUS.DISABLED]: 'bg-gray-100 text-gray-400',
     },
     // ...
   },
@@ -78,14 +78,11 @@ export const BUTTON_STYLES = {
 ### Status, State 등
 
 ```typescript
-export const KINDERGARTEN_STATUS = {
-  STOP: 'stop',
-  NOT_STARTED: 'not-started',
-  NOT_STARTED_FREE_TRIAL: 'not-started-free-trial',
-  STARTED: 'started',
-  TERMINATED: 'terminated',
-  DROP: 'drop',
-  FREE_TRIAL: 'free-trial',
+export const MEMBER_STATUS = {
+  ACTIVE: 'active',
+  DORMANT: 'dormant',
+  SUSPENDED: 'suspended',
+  WITHDRAWN: 'withdrawn',
   // ...
 };
 
@@ -381,10 +378,10 @@ export default useFooEffect;
 
 ```typescript
 // 나쁨
-const samseongDongHaneulKindergarten = '';
+const seoulSiGangnamGuCheong = '';
 
 // 좋음
-const 삼성동하늘유치원 = '';
+const 서울시강남구청 = '';
 ```
 
 ## 기타
