@@ -1,0 +1,3 @@
+{
+  "rules": ["CLAUDE.md", ".frontend-rules/", ".claude/rules/writing.md"]
+}
