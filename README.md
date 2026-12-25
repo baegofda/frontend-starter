@@ -11,8 +11,7 @@
 - Vitest와 Testing Library (jsdom 환경, 홈 페이지 렌더 예시 테스트)
 - ESLint 10 flat config (`eslint.config.js`)
 - Prettier 설정과 import 정렬, Tailwind 클래스 정렬 플러그인 (`prettier.config.js`)
-- 프론트엔드 규칙 문서 (`.frontend-rules/`)
-- Claude Code용 설정 (`CLAUDE.md`, `.claude/rules`, 팀 에이전트와 검증 하네스를 제공하는 monha 플러그인의 등록과 설정)
+- Claude Code용 설정 (`CLAUDE.md`, 팀 에이전트와 검증 하네스, 프론트엔드 코드 규칙을 제공하는 monha 플러그인의 등록과 설정)
 - pnpm 버전 고정(`packageManager`)과 Node 버전 파일(`.nvmrc`)
 
 ## 시작 방법
@@ -76,25 +75,11 @@ src/
 
 ## 규칙 문서
 
-코드 작성 규칙은 `.frontend-rules/`에 있고, `.claude/rules/frontend`가 이 폴더를 가리키는 심볼릭 링크입니다. Claude Code는 `.claude/rules/` 아래의 문서를 세션을 시작할 때 읽습니다.
-
-| 파일             | 설명                                    |
-| ---------------- | --------------------------------------- |
-| `a11y.md`        | 접근성 규칙                             |
-| `code-style.md`  | 코드 스타일링 컨벤션                    |
-| `css.md`         | React와 Tailwind CSS 기반 CSS 컨벤션    |
-| `declaration.md` | 로직 작성에 쓰는 JavaScript 문법과 구조 |
-| `html.md`        | HTML 태그 사용 가이드라인               |
-| `import.md`      | import 규칙                             |
-| `naming.md`      | 네이밍 규칙                             |
-| `react-jsx.md`   | React 프로젝트 진행과 JSX 문법 컨벤션   |
-| `storybook.md`   | Storybook 규칙                          |
-| `syntax.md`      | 문법과 구조 규칙                        |
-| `typescript.md`  | TypeScript 코드 작성 컨벤션             |
+코드 작성 규칙은 이 저장소에 두지 않고 monha-frontend 플러그인이 제공합니다. 에이전트가 시작될 때 플러그인의 훅이 규칙 문서의 위치와 읽는 때를 알려 주고, 에이전트는 작업과 관련된 문서만 읽습니다. 메인 세션에서는 `/monha-frontend:frontend-rules`로 불러옵니다. 규칙의 본문은 [monha 저장소](https://github.com/baegofda/monha)의 `plugins/monha-frontend/skills/frontend-rules/`에 있습니다.
 
 ## 문서 작성 규칙
 
-문서는 사관(sagwan) 플러그인의 규칙을 따르고, 이 저장소에서 더하는 규칙은 `.claude/rules/writing.md`에 있습니다. 확인한 것만 적고, 받은 요구와 직접 정한 내용을 섞지 않으며, 번호만 가리키는 참조와 메타 문장을 넣지 않습니다. 확인하지 못한 내용은 작업 보고에 "미확인"으로 알립니다. 한국어 문서는 처음부터 습니다체로 다듬어 쓰고, 이 문체는 `.sagwan.json`에 정해 두었습니다. `.claude/rules/writing.md`는 세션을 시작할 때 읽히고, 사관의 규칙은 플러그인이 넣어 줍니다. 문체를 뺀 내용 규칙은 대화에도 적용됩니다. `.md` 파일을 고치면 사관 플러그인의 훅이 어긋나 보이는 줄을 알려 줍니다. 플러그인은 `.claude/settings.json`에 등록해 두었고, 저장소를 받은 뒤 `claude plugin marketplace add baegofda/sagwan`으로 마켓플레이스를 추가하고 `claude plugin install sagwan@sagwan --scope project`로 설치해야 훅이 돕니다.
+문서는 사관(sagwan) 플러그인의 규칙을 따릅니다. 확인한 것만 적고, 받은 요구와 직접 정한 내용을 섞지 않으며, 번호만 가리키는 참조와 메타 문장을 넣지 않습니다. 확인하지 못한 내용은 작업 보고에 "미확인"으로 알립니다. 한국어 문서는 처음부터 습니다체로 다듬어 쓰고, 이 문체는 `.sagwan.json`에 정해 두었습니다. 사관의 규칙은 세션을 시작할 때 플러그인이 넣어 줍니다. 문체를 뺀 내용 규칙은 대화에도 적용됩니다. `.md` 파일을 고치면 사관 플러그인의 훅이 어긋나 보이는 줄을 알려 줍니다. 플러그인은 `.claude/settings.json`에 등록해 두었고, 저장소를 받은 뒤 `claude plugin marketplace add baegofda/sagwan`으로 마켓플레이스를 추가하고 `claude plugin install sagwan@sagwan --scope project`로 설치해야 훅이 돕니다.
 
 ## Claude Code 팀 에이전트와 검증 하네스
 
@@ -113,12 +98,12 @@ src/
 
 ### 이 저장소에 있는 파일
 
-| 파일                                 | 역할                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `.claude/settings.json`              | 사관 마켓플레이스(`baegofda/sagwan`)와 monha 마켓플레이스(`baegofda/monha`)를 `extraKnownMarketplaces`에, `sagwan@sagwan`, `monha@monha`, `monha-frontend@monha`를 `enabledPlugins`에 등록합니다. `git commit`과 `git push`를 `permissions.ask`에 넣습니다. 이 저장소가 직접 등록하는 훅은 없습니다.                     |
-| `.monha.json`                        | monha가 읽는 프로젝트 설정입니다. 에이전트가 따를 규칙 문서로 `CLAUDE.md`, `.frontend-rules/`, `.claude/rules/writing.md`를 적어 두었습니다. 검사 명령과 문서 경로는 적지 않아 기본값을 씁니다. 검사는 `package.json`의 `typecheck`, `lint`, `format:check`, `test`이고, 문서는 `docs/spec.md`와 `docs/design.md`입니다. |
-| `.sagwan.json`                       | 사관 플러그인의 문서 검사 훅이 읽는 설정입니다. `style`을 `습니다체`로 정해 해요체로 보이는 어미를 짚게 합니다. 훅은 `.md` 파일을 `Edit`이나 `Write`로 고칠 때 돌고, 어긋나 보이는 줄(em dash, 중간점, 해요체로 보이는 어미, 명사형 종결, 번호만 가리키는 참조)을 Claude에게 알려 줍니다. 문서를 고치지는 않습니다.      |
-| `CLAUDE.md`의 "팀 구성", "검증 흐름" | 어떤 요청을 어느 역할에 맡길지, 훅의 지시를 어떻게 따를지, 플러그인의 에이전트가 이 저장소에서 따를 규칙을 적어 둔 문서입니다.                                                                                                                                                                                           |
+| 파일                                 | 역할                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.claude/settings.json`              | 사관 마켓플레이스(`baegofda/sagwan`)와 monha 마켓플레이스(`baegofda/monha`)를 `extraKnownMarketplaces`에, `sagwan@sagwan`, `monha@monha`, `monha-frontend@monha`를 `enabledPlugins`에 등록합니다. `git commit`과 `git push`를 `permissions.ask`에 넣습니다. 이 저장소가 직접 등록하는 훅은 없습니다.                |
+| `.monha.json`                        | monha가 읽는 프로젝트 설정입니다. 에이전트가 따를 규칙 문서로 `CLAUDE.md`를 적어 두었습니다. 검사 명령과 문서 경로는 적지 않아 기본값을 씁니다. 검사는 `package.json`의 `typecheck`, `lint`, `format:check`, `test`이고, 문서는 `docs/spec.md`와 `docs/design.md`입니다.                                            |
+| `.sagwan.json`                       | 사관 플러그인의 문서 검사 훅이 읽는 설정입니다. `style`을 `습니다체`로 정해 해요체로 보이는 어미를 짚게 합니다. 훅은 `.md` 파일을 `Edit`이나 `Write`로 고칠 때 돌고, 어긋나 보이는 줄(em dash, 중간점, 해요체로 보이는 어미, 명사형 종결, 번호만 가리키는 참조)을 Claude에게 알려 줍니다. 문서를 고치지는 않습니다. |
+| `CLAUDE.md`의 "팀 구성", "검증 흐름" | 어떤 요청을 어느 역할에 맡길지, 훅의 지시를 어떻게 따를지, 플러그인의 에이전트가 이 저장소에서 따를 규칙을 적어 둔 문서입니다.                                                                                                                                                                                      |
 
 ### 프로젝트에 맞게 고칠 곳
 
