@@ -27,6 +27,13 @@ pnpm install
 pnpm dev
 ```
 
+Claude Code로 작업한다면 문서 검사 플러그인을 설치합니다. 설치하지 않아도 개발 서버와 검사 스크립트는 그대로 동작합니다.
+
+```bash
+claude plugin marketplace add baegofda/sagwan
+claude plugin install sagwan@sagwan --scope project
+```
+
 ## 폴더 구조
 
 ```text
@@ -147,7 +154,7 @@ Claude Code가 작업을 마치는 시점에 자동 검사를 강제하고, 리�
 1. 입력 JSON을 해석하지 못하면 통과합니다.
 2. `git status`를 실행할 수 없거나, 바뀐 파일 가운데 `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.css`, `.json`, `.html` 파일이 하나도 없으면 통과합니다. 이름을 바꾼 파일은 원래 경로와 새 경로를 모두 봅니다.
 3. 지문을 계산하지 못하면 검사와 리뷰 요청을 건너뛰고, 그 사실을 경고(`systemMessage`)로 보여 준 뒤 통과합니다.
-4. 지문이 `passed`와 같으면 검사를 돌리지 않고 6번으로 갑니다. 이때 리뷰 요청 문구의 판정은 "이전에 통과한 기록"으로 표시됩니다.
+4. 지문이 `passed`와 같으면 검사를 돌리지 않고 리뷰를 판단하는 단계로 갑니다. 이때 리뷰 요청 문구의 판정은 "이전에 통과한 기록"으로 표시됩니다.
 5. 검사를 돌립니다.
    - 실패가 있는데 `touched`가 없으면 막지 않고 경고만 보여 줍니다.
    - 실패 지문이 `failures`에 마지막으로 기록한 지문과 같으면(막힌 뒤 Claude가 고치지 않고 보고만 한 경우) 막지 않고 경고만 보여 줍니다.
