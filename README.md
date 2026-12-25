@@ -84,7 +84,7 @@ src/
 
 ## 문서 작성 규칙
 
-한국어 문서를 쓰는 규칙은 개발 규칙과 따로 `.claude/rules/writing.md`에 있습니다. 저장소에 남는 문서는 처음부터 습니다체로 다듬어 쓰고, 메타 문장과 번호만 가리키는 참조를 넣지 않으며, 받은 요구와 직접 정한 내용을 섞지 않습니다. 이 문서도 세션을 시작할 때 읽히므로 문서를 쓸 때와 대화할 때 모두 적용됩니다. `.md` 파일을 고치면 `.claude/hooks/check-docs.mjs` 훅이 어긋나 보이는 줄을 알려 줍니다.
+문서를 쓰는 규칙은 개발 규칙과 따로 `.claude/rules/writing.md`에 있고, 사관(sagwan) 0.1.0의 규칙을 따릅니다. 확인한 것만 적고, 받은 요구와 직접 정한 내용을 섞지 않으며, 번호만 가리키는 참조와 메타 문장을 넣지 않습니다. 확인하지 못한 내용은 작업 보고에 "미확인"으로 알립니다. 한국어 문서는 처음부터 습니다체로 다듬어 쓰고, 이 문체는 `.sagwan.json`에 정해 두었습니다. `.claude/rules/writing.md`도 세션을 시작할 때 읽히며, 문체를 뺀 내용 규칙은 대화에도 적용됩니다. `.md` 파일을 고치면 사관 플러그인의 훅이 어긋나 보이는 줄을 알려 줍니다. 플러그인은 `.claude/settings.json`에 등록해 두었고, 저장소를 받은 뒤 `claude plugin marketplace add baegofda/sagwan`으로 마켓플레이스를 추가하고 `claude plugin install sagwan@sagwan --scope project`로 설치해야 훅이 돕니다.
 
 ## Claude Code 팀 에이전트
 
@@ -118,16 +118,16 @@ Claude Code가 작업을 마치는 시점에 자동 검사를 강제하고, 리�
 
 ### 파일
 
-| 파일                               | 역할                                                                                                                                                                                                                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.claude/settings.json`            | `PostToolUse`(matcher `Edit\|Write\|NotebookEdit\|Bash`, 10초), `PostToolUse`(matcher `SubagentHandback`, 30초), `SubagentStop`(matcher `^reviewer$`, 30초), `Stop`(600초) 훅을 등록하고, `git commit`과 `git push`를 `permissions.ask`에 넣습니다.       |
-| `.claude/hooks/verify-on-stop.mjs` | 인자에 따라 도구 사용 흔적 기록(`touched`), 리뷰 완료 기록(`reviewed`), 검사 게이트와 리뷰 요청(인자 없음)을 맡습니다. Node 내장 모듈만 씁니다.                                                                                                           |
-| `.claude/hooks/reviewer-guard.mjs` | reviewer의 Bash 명령을 실행 전에 검사해 파일을 바꾸는 명령을 막는 `PreToolUse` 가드입니다.                                                                                                                                                                |
-| `.claude/hooks/jsconfig.json`      | ESLint의 `parserOptions.projectService`가 훅 스크립트를 찾을 수 있게 하는 범위 설정입니다. 루트 `tsconfig`에 넣지 않으려고 훅 폴더에 따로 둡니다.                                                                                                         |
-| `.claude/hooks/check-docs.mjs`     | `.md` 파일을 `Edit`이나 `Write`로 고칠 때 도는 `PostToolUse` 훅입니다. `.claude/rules/writing.md`에 어긋나 보이는 줄(em dash, 중간점, 해요체로 보이는 어미, 명사형 종결, 번호만 가리키는 참조)을 찾아 Claude에게 알려 줍니다. 막지는 않습니다.            |
-| `.claude/agents/reviewer.md`       | 읽기 전용 리뷰 에이전트입니다. frontmatter의 `hooks`로 가드를 겁니다. 전달받은 검사 판정을 쓰고, `.frontend-rules/`와 요구사항 문서에 대조하고, 바뀐 심볼의 호출처까지 확인한 뒤 `[P1]`, `[P2]`, `[P3]`, `[Q]` 태그와 번호가 붙은 지적 목록을 돌려줍니다. |
-| `.claude/.cache/`                  | 훅이 쓰는 상태 파일입니다. `.gitignore`에 들어 있습니다.                                                                                                                                                                                                  |
-| `CLAUDE.md`의 "검증 흐름"          | Claude가 훅의 지시를 어떻게 따를지 적어 둔 규칙입니다.                                                                                                                                                                                                    |
+| 파일                               | 역할                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.claude/settings.json`            | `PostToolUse`(matcher `Edit\|Write\|NotebookEdit\|Bash`, 10초), `PostToolUse`(matcher `SubagentHandback`, 30초), `SubagentStop`(matcher `^reviewer$`, 30초), `Stop`(600초) 훅을 등록하고, `git commit`과 `git push`를 `permissions.ask`에 넣습니다. 사관 마켓플레이스(`baegofda/sagwan`)를 `extraKnownMarketplaces`에, `sagwan@sagwan`을 `enabledPlugins`에 등록합니다. |
+| `.claude/hooks/verify-on-stop.mjs` | 인자에 따라 도구 사용 흔적 기록(`touched`), 리뷰 완료 기록(`reviewed`), 검사 게이트와 리뷰 요청(인자 없음)을 맡습니다. Node 내장 모듈만 씁니다.                                                                                                                                                                                                                         |
+| `.claude/hooks/reviewer-guard.mjs` | reviewer의 Bash 명령을 실행 전에 검사해 파일을 바꾸는 명령을 막는 `PreToolUse` 가드입니다.                                                                                                                                                                                                                                                                              |
+| `.claude/hooks/jsconfig.json`      | ESLint의 `parserOptions.projectService`가 훅 스크립트를 찾을 수 있게 하는 범위 설정입니다. 루트 `tsconfig`에 넣지 않으려고 훅 폴더에 따로 둡니다.                                                                                                                                                                                                                       |
+| `.sagwan.json`                     | 사관 플러그인의 문서 검사 훅이 읽는 설정입니다. `style`을 `습니다체`로 정해 해요체로 보이는 어미를 짚게 합니다. 훅은 `.md` 파일을 `Edit`이나 `Write`로 고칠 때 돌고, 어긋나 보이는 줄(em dash, 중간점, 해요체로 보이는 어미, 명사형 종결, 번호만 가리키는 참조)을 Claude에게 알려 줍니다. 문서를 고치지는 않습니다.                                                     |
+| `.claude/agents/reviewer.md`       | 읽기 전용 리뷰 에이전트입니다. frontmatter의 `hooks`로 가드를 겁니다. 전달받은 검사 판정을 쓰고, `.frontend-rules/`와 요구사항 문서에 대조하고, 바뀐 심볼의 호출처까지 확인한 뒤 `[P1]`, `[P2]`, `[P3]`, `[Q]` 태그와 번호가 붙은 지적 목록을 돌려줍니다.                                                                                                               |
+| `.claude/.cache/`                  | 훅이 쓰는 상태 파일입니다. `.gitignore`에 들어 있습니다.                                                                                                                                                                                                                                                                                                                |
+| `CLAUDE.md`의 "검증 흐름"          | Claude가 훅의 지시를 어떻게 따를지 적어 둔 규칙입니다.                                                                                                                                                                                                                                                                                                                  |
 
 상태 파일은 모두 세션과 무관하게 저장소마다 하나씩 둡니다.
 
@@ -185,7 +185,7 @@ Claude Code의 연속 차단 상한(8회)은 도구를 호출할 때마다 초�
 - **검사 스크립트**: 훅은 `verify-on-stop.mjs`의 `CHECK_SCRIPTS` 목록 가운데 `package.json`에 있는 스크립트만 실행합니다. 검사를 더하거나 빼려면 이 목록과 `package.json`의 scripts를 함께 고칩니다. 검사가 오래 걸리면 위의 시간 제한 값을 함께 늘립니다.
 - **코드 변경으로 보는 확장자**: `CODE_EXTENSIONS`에 있습니다. `.vue`, `.svelte`처럼 다른 파일을 쓰면 여기에 더합니다.
 - **반복 상한**: 검사 실패 차단은 `MAX_FAILURE_BLOCKS`, 리뷰 요청은 `MAX_REVIEW_REQUESTS`에서 바꿉니다.
-- **리뷰 기준**: `.claude/agents/reviewer.md`의 "볼 것"과 심각도 기준을 프로젝트 사정에 맞게 고칩니다. 요구사항 문서를 `docs/spec.md`가 아닌 곳에 둔다면 절차 5번의 경로도 바꿉니다. reviewer의 `name`을 바꾸면 `settings.json`의 `SubagentStop` matcher와 훅의 `REVIEWER_AGENT`도 함께 바꾸고, 보고 형식의 `## 지적` 제목을 바꾸면 `REVIEW_REPORT_MARKERS`도 바꿉니다.
+- **리뷰 기준**: `.claude/agents/reviewer.md`의 "볼 것"과 심각도 기준을 프로젝트 사정에 맞게 고칩니다. 요구사항 문서를 `docs/spec.md`가 아닌 곳에 둔다면 "절차"에서 요구사항 문서와 대조하는 단계의 경로도 바꿉니다. reviewer의 `name`을 바꾸면 `settings.json`의 `SubagentStop` matcher와 훅의 `REVIEWER_AGENT`도 함께 바꾸고, 보고 형식의 `## 지적` 제목을 바꾸면 `REVIEW_REPORT_MARKERS`도 바꿉니다.
 - **가드 규칙**: 막을 명령은 `reviewer-guard.mjs`의 `WRITE_PROGRAMS`, `GIT_WRITE_COMMANDS`, `PACKAGE_WRITE_COMMANDS`, `EVAL_FLAGS`에 있습니다.
 - **리뷰 다시 받기**: 같은 변경분으로 리뷰를 다시 받고 싶으면 Claude에게 "리뷰해줘"라고 요청합니다. 리뷰 요청이 소진된 변경분도 이렇게 직접 요청하면 됩니다.
 - **신뢰 설정**: 프로젝트의 서브에이전트 frontmatter 훅은 폴더를 신뢰(workspace trust)한 뒤에만 실행됩니다. 신뢰하지 않은 상태에서는 reviewer가 가드 없이 실행됩니다.

@@ -2,6 +2,17 @@
   "permissions": {
     "ask": ["Bash(git commit *)", "Bash(git push *)"]
   },
+  "extraKnownMarketplaces": {
+    "sagwan": {
+      "source": {
+        "source": "github",
+        "repo": "baegofda/sagwan"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "sagwan@sagwan": true
+  },
   "hooks": {
     "PostToolUse": [
       {
@@ -21,16 +32,6 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify-on-stop.mjs\" reviewed",
             "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-docs.mjs\"",
-            "timeout": 10
           }
         ]
       }
