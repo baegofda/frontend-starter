@@ -94,7 +94,7 @@ src/
 
 ## 문서 작성 규칙
 
-문서를 쓰는 규칙은 개발 규칙과 따로 `.claude/rules/writing.md`에 있고, 사관(sagwan) 0.1.0의 규칙을 따릅니다. 확인한 것만 적고, 받은 요구와 직접 정한 내용을 섞지 않으며, 번호만 가리키는 참조와 메타 문장을 넣지 않습니다. 확인하지 못한 내용은 작업 보고에 "미확인"으로 알립니다. 한국어 문서는 처음부터 습니다체로 다듬어 쓰고, 이 문체는 `.sagwan.json`에 정해 두었습니다. `.claude/rules/writing.md`도 세션을 시작할 때 읽히며, 문체를 뺀 내용 규칙은 대화에도 적용됩니다. `.md` 파일을 고치면 사관 플러그인의 훅이 어긋나 보이는 줄을 알려 줍니다. 플러그인은 `.claude/settings.json`에 등록해 두었고, 저장소를 받은 뒤 `claude plugin marketplace add baegofda/sagwan`으로 마켓플레이스를 추가하고 `claude plugin install sagwan@sagwan --scope project`로 설치해야 훅이 돕니다.
+문서는 사관(sagwan) 플러그인의 규칙을 따르고, 이 저장소에서 더하는 규칙은 `.claude/rules/writing.md`에 있습니다. 확인한 것만 적고, 받은 요구와 직접 정한 내용을 섞지 않으며, 번호만 가리키는 참조와 메타 문장을 넣지 않습니다. 확인하지 못한 내용은 작업 보고에 "미확인"으로 알립니다. 한국어 문서는 처음부터 습니다체로 다듬어 쓰고, 이 문체는 `.sagwan.json`에 정해 두었습니다. `.claude/rules/writing.md`는 세션을 시작할 때 읽히고, 사관의 규칙은 플러그인이 넣어 줍니다. 문체를 뺀 내용 규칙은 대화에도 적용됩니다. `.md` 파일을 고치면 사관 플러그인의 훅이 어긋나 보이는 줄을 알려 줍니다. 플러그인은 `.claude/settings.json`에 등록해 두었고, 저장소를 받은 뒤 `claude plugin marketplace add baegofda/sagwan`으로 마켓플레이스를 추가하고 `claude plugin install sagwan@sagwan --scope project`로 설치해야 훅이 돕니다.
 
 ## Claude Code 팀 에이전트와 검증 하네스
 
